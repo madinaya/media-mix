@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaMix — медиапланирование</title>
+<style>
+:root{
+ --bg:#0e0d19;--panel:#171625;--panel2:#201e32;
+ --text:#f4f1ff;--muted:#9995b2;--line:#302d45;
+ --purple:#896bff;--purple2:#b19aff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+.app{min-height:100vh;display:flex}
+.sidebar{width:235px;padding:25px 17px;background:#131220;border-right:1px solid var(--line);flex-shrink:0}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px;margin:0 10px 40px}
+.logo span{color:var(--purple2)}
+.menu-title{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:24px 12px 10px}
+.nav{display:block;width:100%;text-align:left;background:transparent;color:#aaa6c1;padding:13px;border:0;border-radius:10px;margin:5px 0;cursor:pointer}
+.nav.active,.nav:hover{background:#292440;color:white}
+.nav.active{box-shadow:inset 3px 0 var(--purple)}
+.sidebar-bottom{margin-top:60px;color:var(--muted);font-size:11px;line-height:1.7;padding:12px}
+main{width:100%;max-width:1500px;margin:auto;padding:30px 35px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}
+.top small{color:var(--muted)}
+.status{background:#18352d;color:#70e1b5;border:1px solid #275644;border-radius:30px;padding:8px 13px;font-size:11px}
+h1{font-size:30px;letter-spacing:-1px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:14px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px;margin-bottom:19px}
+.card h2{font-size:16px;margin:0 0 19px}
+.section-number{color:var(--purple2);font-size:11px;margin-right:8px}
+label{display:block;color:#c6c1dc;font-size:12px;margin:15px 0 7px}
+input,select{width:100%;padding:12px 13px;color:white;background:#211f32;border:1px solid #39354f;border-radius:9px;outline:none}
+input:focus,select:focus{border-color:var(--purple)}
+input::placeholder{color:#77728f}
+select option{background:#211f32}
+.btn{border:0;background:linear-gradient(110deg,#7657f6,#a17bff);color:white;padding:13px 17px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.full{width:100%;margin-top:20px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.metric{background:var(--panel2);border:1px solid #36314f;padding:17px;border-radius:13px}
+.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:10px}
+.metric strong{font-size:23px;letter-spacing:-.7px}
+.metric em{display:block;color:#81dcb8;font-size:11px;font-style:normal;margin-top:8px}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.channel{padding:16px;border:1px solid var(--line);background:#1d1b2c;border-radius:13px}
+.channel-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.channel h3{font-size:13px;margin:0}
+.channel .money{font-size:18px;font-weight:750;margin:15px 0 4px}
+.muted{color:var(--muted);font-size:11px}
+.track{height:7px;background:#353149;border-radius:20px;overflow:hidden;margin-top:12px}
+.track span{display:block;height:100%;border-radius:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:13px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500}
+td{color:#e6e2f4}
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scenario{border:1px solid var(--line);border-radius:12px;padding:15px;background:#1d1b2c}
+.scenario strong{display:block;font-size:22px;margin:12px 0 5px}
+.scenario.recommended{border-color:#8066f5;background:#28213e}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.secondary{background:#29263e;border:1px solid #45405e;color:#eee9ff}
+@media(max-width:900px){
+ .sidebar{width:68px;padding:18px 8px}
+ .logo{font-size:17px;margin:0 5px 30px}
+ .logo span{display:none}
+ .nav{font-size:0;text-align:center;padding:13px 3px}
+ .sidebar-bottom,.menu-title{display:none}
+ main{padding:24px 16px}
+ .layout{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .metrics{grid-template-columns:1fr}
+ .channels,.scenarios{grid-template-columns:1fr}
+ h1{font-size:25px}
+}
+.author {
+  margin-top: 35px;
+  padding: 22px 15px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.author strong {
+  display: block;
+  color: var(--purple2);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.author .group {
+  display: block;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">Media<span>Mix</span></div>
+ <div class="menu-title">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+ <button class="nav active">◈　Обзор</button>
+ <button class="nav" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">▤　Медиаплан</button>
+ <button class="nav" onclick="document.getElementById('channels').scrollIntoView({behavior:'smooth'})">◉　Каналы</button>
+ <button class="nav" onclick="document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">▥　Сценарии</button>
+ <div class="menu-title">ДОПОЛНИТЕЛЬНО</div>
+ <button class="nav" onclick="exportCSV()">⇩　Экспорт отчёта</button>
+ <div class="sidebar-bottom">MediaMix v2.0<br>Модель медиапланирования<br>© 2026</div>
+</aside>
+
+<main>
+ <div class="top">
+  <div>
+   <small>ГЛАВНАЯ / МЕДИАПЛАНИРОВАНИЕ</small>
+   <h1>Панель управления</h1>
+   <p class="subtitle">Создавайте и анализируйте рекламные кампании</p>
+  </div>
+  <div class="status">● DEMO MODEL</div>
+ </div>
+
+ <div class="layout">
+ <section id="form">
+  <div class="card">
+   <h2><span class="section-number">01</span>Продукт и аудитория</h2>
+   <label>Категория продукта</label>
+   <select id="category">
+    <option value="1">Продукты питания</option>
+    <option value="1.08">Красота и уход</option>
+    <option value=".95">Электроника</option>
+    <option value="1.12">Одежда и аксессуары</option>
+    <option value=".9">Финансовые услуги</option>
+    <option value="1.05">Другое</option>
+   </select>
+   <label>Описание продукта</label>
+   <input id="product" placeholder="Название продукта или услуги">
+   <label>Пол аудитории</label>
+   <select id="gender">
+    <option value="all">Любой</option>
+    <option value="female">Женский</option>
+    <option value="male">Мужской</option>
+   </select>
+   <label>Возраст</label>
+   <select id="age">
+    <option value="all">Все возраста</option>
+    <option value="18">18–24</option>
+    <option value="25">25–34</option>
+    <option value="35">35–44</option>
+    <option value="45">45–54</option>
+    <option value="55">55+</option>
+   </select>
+   <label>Доход</label>
+   <select id="income">
+    <option value="all">Любой доход</option>
+    <option value="low">Низкий</option>
+    <option value="medium">Средний</option>
+    <option value="above">Выше среднего</option>
+    <option value="high">Высокий</option>
+   </select>
+   <label>География</label>
+   <select id="geo">
+    <option value="city">Екатеринбург</option>
+    <option value="region">Свердловская область</option>
+    <option value="combined">Екатеринбург + область</option>
+    <option value="all">Вся Россия (условная модель)</option>
+   </select>
+   <label>Желаемый охват, %</label>
+   <input id="reach" type="number" min="1" max="100" value="60">
+   <label>Бюджет рекламной кампании, ₽</label>
+   <input id="budget" type="number" min="1000" value="500000">
+   <button class="btn full" onclick="calculate()">Рассчитать медиаплан →</button>
+  </div>
+ </section>
+
+ <section>
+  <div class="card">
+   <h2><span class="section-number">02</span>Ключевые показатели</h2>
+   <div class="metrics">
+    <div class="metric"><small>Бюджет кампании</small><strong id="totalBudget">500 000 ₽</strong><em>Общие инвестиции</em></div>
+    <div class="metric"><small>Уникальный охват</small><strong id="totalReach">—</strong><em>Прогноз модели</em></div>
+    <div class="metric"><small>Охват в людях</small><strong id="people">—</strong><em>Целевая аудитория</em></div>
+   </div>
+  </div>
+
+  <div class="card" id="channels">
+   <h2><span class="section-number">03</span>Распределение медиасплита</h2>
+   <div class="channels" id="channelCards"></div>
+  </div>
+
+  <div class="card">
+   <h2><span class="section-number">04</span>Детализация каналов</h2>
+   <div style="overflow-x:auto">
+   <table>
+    <thead><tr><th>Канал</th><th>Доля</th><th>Бюджет</th><th>Охват</th><th>Частота</th></tr></thead>
+    <tbody id="results"></tbody>
+   </table>
+   </div>
+  </div>
+
+  <div class="card" id="scenarios">
+   <h2><span class="section-number">05</span>Сценарии медиаплана</h2>
+   <div class="scenarios" id="scenarioCards"></div>
+  </div>
+
+  <div class="card">
+   <h2><span class="section-number">06</span>Отчёт и данные</h2>
+   <div class="actions">
+    <button class="btn" onclick="exportCSV()">↓ Скачать CSV</button>
+    <button class="btn secondary" onclick="window.print()">Печать отчёта</button>
+   </div>
+   <p class="note">Демонстрационная математическая модель. Коэффициенты и показатели охвата условные и не являются официальными данными Росстата, Mediascope, Яндекса или VK. Для практического медиапланирования необходимо подключить проверенные исходные таблицы.</p>
+  </div>
+ </section>
+ </div>
+</main>
+</div>
+
+<script>
+const channels=[
+ {name:"Телевидение",share:30,cost:420,reach:.42,color:"#a58aff"},
+ {name:"ТВ-стриминг",share:25,cost:310,reach:.38,color:"#719bff"},
+ {name:"Яндекс Видео",share:25,cost:250,reach:.48,color:"#43cdb0"},
+ {name:"VK Видео",share:20,cost:180,reach:.44,color:"#df8aff"}
+];
+let report=[];
+let summary={};
+
+const fmt=n=>Math.round(n).toLocaleString("ru-RU");
+const money=n=>fmt(n)+" ₽";
+
+function calculate(){
+ const budget=Math.max(1000,Number(document.getElementById("budget").value)||1000);
+ const desired=Math.min(100,Math.max(1,Number(document.getElementById("reach").value)||60));
+ const affinity=Number(document.getElementById("category").value);
+ const geo=document.getElementById("geo").value;
+ const gender=document.getElementById("gender").value;
+ const age=document.getElementById("age").value;
+ const income=document.getElementById("income").value;
+
+ const geoFactor={city:1,region:1.45,combined:2.1,all:30}[geo];
+ const audienceFactor=(gender==="all"?1:.82)*(age==="all"?1:.8)*(income==="all"?1:.9);
+ const population=Math.round(1500000*geoFactor*audienceFactor);
+
+ const sum=channels.reduce((a,c)=>a+c.share,0);
+ report=channels.map(c=>{
+  const part=c.share/sum;
+  const moneyValue=budget*part;
+  const investment=moneyValue/(c.cost*1000);
+  const channelReach=Math.min(.95,c.reach*affinity*(1-Math.exp(-investment*1.7)));
+  const frequency=Math.max(1,investment*2.2);
+  return {name:c.name,part:part*100,budget:moneyValue,reach:channelReach*100,people:population*channelReach,frequency,color:c.color};
+ });
+
+ // Условная оценка дублирования аудитории между каналами.
+ const combined=report.reduce((a,c)=>a+c.reach*c.part/100,0);
+ const unique=Math.min(95,combined*.8);
+ const actual=Math.min(desired,unique);
+ summary={budget,population,unique:actual,people:population*actual/100};
+
+ document.getElementById("totalBudget").textContent=money(budget);
+ document.getElementById("totalReach").textContent=actual.toFixed(1)+"%";
+ document.getElementById("people").textContent=fmt(summary.people);
+
+ document.getElementById("channelCards").innerHTML=report.map(c=>`
+ <div class="channel">
+  <div class="channel-top"><h3>${c.name}</h3><span class="muted">${c.part.toFixed(0)}%</span></div>
+  <div class="money">${money(c.budget)}</div>
+  <div class="muted">Охват канала: ${c.reach.toFixed(1)}%</div>
+  <div class="track"><span style="width:${c.part}%;background:${c.color}"></span></div>
+ </div>`).join("");
+
+ document.getElementById("results").innerHTML=report.map(c=>`
+ <tr><td>${c.name}</td><td>${c.part.toFixed(0)}%</td>
+ <td>${money(c.budget)}</td><td>${c.reach.toFixed(1)}%</td>
+ <td>${c.frequency.toFixed(2)}</td></tr>`).join("");
+
+ const scenarios=[
+  {name:"Экономный",factor:.7,desc:"Сокращённый бюджет"},
+  {name:"Рекомендуемый",factor:1,desc:"Сбалансированный план"},
+  {name:"Максимальный",factor:1.3,desc:"Расширенное размещение"}
+ ];
+ document.getElementById("scenarioCards").innerHTML=scenarios.map((s,i)=>`
+ <div class="scenario ${i===1?"recommended":""}">
+  <span class="muted">${s.name}</span>
+  <strong>${Math.min(95,actual*s.factor).toFixed(1)}%</strong>
+  <span class="muted">Прогноз охвата</span>
+  <p>${money(budget*s.factor)}</p>
+  <span class="muted">${s.desc}</span>
+ </div>`).join("");
+}
+
+function exportCSV(){
+ if(!report.length)calculate();
+ const rows=[
+ ["Канал","Доля, %","Бюджет, руб.","Охват, %","Охват, человек","Частота"],
+ ...report.map(c=>[c.name,c.part.toFixed(1),Math.round(c.budget),c.reach.toFixed(1),Math.round(c.people),c.frequency.toFixed(2)])
+ ];
+ rows.push([]);
+ rows.push(["Общий бюджет",summary.budget]);
+ rows.push(["Уникальный охват, %",summary.unique.toFixed(1)]);
+ rows.push(["Охват, человек",Math.round(summary.people)]);
+ const csv="\uFEFF"+rows.map(r=>r.join(";")).join("\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");
+ a.href=url;a.download="MediaMix_report.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+calculate();
+</script>
+<footer class="author">
+  <span>Работу выполнила:</span>
+  <strong>Алиева Мадина</strong>
+  <span class="group">Группа ИС-224/9</span>
+</footer>
+</body>
+</html>
+
+</body>
+</html>
+</body>
+</html>
